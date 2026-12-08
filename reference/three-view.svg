@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9d7cf" stroke-width="0.7"/>
+    </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f2"/>
+      <stop offset="0.45" stop-color="#aeb8bc"/>
+      <stop offset="1" stop-color="#717c82"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c45a22"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#1f5fa8"/>
+    </marker>
+    <style>
+      .paper { fill: #f5f2e9; }
+      .ink { fill: #18222d; }
+      .muted { fill: #5f6a74; }
+      .blue { fill: #1e5da8; }
+      .blue-line { stroke: #1e5da8; }
+      .white { fill: #fbfaf6; }
+      .panel { fill: #2f73b8; }
+      .cream { fill: #e9e3cd; }
+      .screen { fill: #071421; }
+      .plastic { fill: #16191d; }
+      .dim { stroke: #c45a22; fill: none; stroke-width: 1.15; }
+      .center { stroke: #6b7b88; fill: none; stroke-width: 0.8; stroke-dasharray: 8 4 2 4; }
+      .hidden { stroke: #7d8993; fill: none; stroke-width: 0.9; stroke-dasharray: 5 4; }
+      .outline { stroke: #18222d; fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+      .detail { stroke: #26333f; fill: none; stroke-width: 1.1; }
+      .label { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 9px; fill: #1b2732; }
+      .dimtext { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.5px; fill: #a84a1b; }
+      .callout { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8px; font-weight: 700; fill: #ffffff; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 38px; font-weight: 700; fill: #17212b; letter-spacing: 1px; }
+      .subtitle { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 17px; fill: #55616c; }
+      .viewtitle { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 20px; font-weight: 700; fill: #17212b; }
+      .note { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; fill: #4f5b66; }
+      .notebold { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; fill: #17212b; }
+      .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect class="paper" x="0" y="0" width="1600" height="1360"/>
+  <rect x="28" y="28" width="1544" height="1304" fill="url(#grid)" opacity="0.5"/>
+  <rect x="28" y="28" width="1544" height="1304" fill="none" stroke="#173f6b" stroke-width="2"/>
+  <rect x="42" y="42" width="1516" height="1276" fill="none" stroke="#9ba7b2" stroke-width="1"/>
+
+  <rect x="76" y="63" width="8" height="56" fill="#2f8bd3"/>
+  <text class="title" x="100" y="105">WYA-3S 数字阿贝折射仪 · 三视图</text>
+  <text class="subtitle" x="102" y="137">根据仪电物光官方说明书、产品图与公开实物照片重建 · 单位 mm · 外形总高含目镜</text>
+
+  <!-- FRONT VIEW -->
+  <g transform="translate(100 235) scale(1.6)">
+    <text class="viewtitle" x="0" y="-22">前视图 / FRONT</text>
+    <rect x="28" y="380" width="20" height="10" rx="3" fill="#171a1d"/>
+    <rect x="242" y="380" width="20" height="10" rx="3" fill="#171a1d"/>
+    <rect x="0" y="140" width="290" height="240" rx="4" class="white outline"/>
+    <path d="M 0 140 L 290 140" class="detail"/>
+    <path d="M 0 240 L 290 240" stroke="#ccd1d4" stroke-width="1"/>
+    <path d="M 228 140 L 228 91 Q 228 82 237 82 L 279 82 Q 288 82 288 91 L 288 140" fill="none" stroke="#171a1d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 232 138 L 232 96 Q 232 88 240 88 L 276 88 Q 284 88 284 96 L 284 138" fill="none" stroke="#e0e4e5" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 279 240 L 290 240 L 290 368 L 279 368 Z" fill="#2e65b0" opacity="0.95"/>
+    <rect x="290" y="170" width="23" height="122" rx="8" fill="#15181c" stroke="#080a0b" stroke-width="1"/>
+    <path d="M 294 180 L 294 282 M 299 180 L 299 282 M 304 180 L 304 282" stroke="#4a5158" stroke-width="1"/>
+    <rect x="54" y="143" width="182" height="112" rx="10" class="panel outline"/>
+    <rect x="67" y="153" width="156" height="92" rx="5" class="cream" stroke="#bfc5c8" stroke-width="1"/>
+    <text x="145" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#142b45">WYA-3S 数字阿贝折射仪</text>
+    <rect x="76" y="167" width="138" height="69" rx="4" class="screen" stroke="#0e314e" stroke-width="1.5"/>
+    <text x="84" y="178" font-family="Microsoft YaHei, sans-serif" font-size="5.4" fill="#b8cbe0">当前温度</text>
+    <text x="139" y="178" font-family="Microsoft YaHei, sans-serif" font-size="5.4" fill="#f1d06d">28.1 °C</text>
+    <text x="135" y="199" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#e8f04b">1.33266</text>
+    <rect x="178" y="187" width="20" height="12" rx="2" fill="#f5f2e9"/>
+    <text x="188" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#17212b">nD</text>
+    <text x="84" y="226" font-family="Microsoft YaHei, sans-serif" font-size="4.8" fill="#9fb4c8">上海仪电物理光学仪器有限公司</text>
+    <rect x="220" y="171" width="23" height="15" rx="2" fill="#2d69aa"/>
+    <rect x="220" y="189" width="23" height="15" rx="2" fill="#2d69aa"/>
+    <rect x="220" y="207" width="23" height="15" rx="2" fill="#2d69aa"/>
+    <text x="231" y="181" text-anchor="middle" font-size="4.4" fill="#eaf4ff">设置</text>
+    <text x="231" y="199" text-anchor="middle" font-size="4.4" fill="#eaf4ff">保存</text>
+    <text x="231" y="217" text-anchor="middle" font-size="4.4" fill="#eaf4ff">历史</text>
+    <path d="M 111 140 L 179 140 L 190 112 L 100 112 Z" fill="#202329" stroke="#0b0d0f" stroke-width="1.5"/>
+    <rect x="100" y="109" width="90" height="14" rx="4" fill="#111417" stroke="#060708" stroke-width="1.2"/>
+    <path d="M 112 109 L 178 109 L 171 71 L 119 71 Z" fill="#202329" stroke="#0b0d0f" stroke-width="1.4"/>
+    <rect x="118" y="66" width="54" height="18" rx="5" fill="#111417" stroke="#050607" stroke-width="1.2"/>
+    <path d="M 124 66 L 166 66 L 162 31 L 128 31 Z" fill="#16191d" stroke="#050607" stroke-width="1.2"/>
+    <rect x="124" y="26" width="42" height="14" rx="5" fill="#080a0c" stroke="#050607" stroke-width="1"/>
+    <ellipse cx="145" cy="27" rx="21" ry="5" fill="#040607"/>
+    <ellipse cx="145" cy="27" rx="5" ry="3" fill="#2e3439"/>
+    <text x="252" y="364" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#1e5da8">INESA</text>
+    <text x="252" y="373" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="5.2" fill="#1e5da8">上海仪电</text>
+    <path class="dim" d="M 0 408 L 290 408" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 0 382 L 0 416 M 290 382 L 290 416"/>
+    <text class="dimtext" x="145" y="423" text-anchor="middle">290</text>
+    <path class="dim" d="M -30 0 L -30 390" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M -37 0 L -23 0 M -37 390 L -23 390"/>
+    <text class="dimtext" x="-39" y="194" text-anchor="middle" transform="rotate(-90 -39 194)">390（总高）</text>
+    <path class="dim" d="M 300 140 L 300 380" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 293 140 L 307 140 M 293 380 L 307 380"/>
+    <text class="dimtext" x="315" y="264" transform="rotate(-90 315 264)">250</text>
+    <path class="dim" d="M 54 267 L 236 267" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 54 260 L 54 274 M 236 260 L 236 274"/>
+    <text class="dimtext" x="145" y="280" text-anchor="middle">176（面板宽）</text>
+    <circle cx="194" cy="20" r="8" fill="#1f5fa8"/><text x="194" y="23" text-anchor="middle" class="callout">1</text>
+    <path d="M 186 22 L 166 26" class="dim"/>
+    <circle cx="246" cy="150" r="8" fill="#1f5fa8"/><text x="246" y="153" text-anchor="middle" class="callout">3</text>
+    <path d="M 238 150 L 217 157" class="dim"/>
+    <circle cx="326" cy="231" r="8" fill="#1f5fa8"/><text x="326" y="234" text-anchor="middle" class="callout">7</text>
+    <path d="M 318 231 L 304 231" class="dim"/>
+  </g>
+
+  <!-- SIDE VIEW -->
+  <g transform="translate(760 235) scale(1.6)">
+    <text class="viewtitle" x="0" y="-22">侧视图 / SIDE</text>
+    <rect x="26" y="380" width="22" height="10" rx="3" fill="#171a1d"/>
+    <rect x="151" y="380" width="22" height="10" rx="3" fill="#171a1d"/>
+    <path d="M 0 380 L 0 240 L 17 228 L 78 140 L 125 135 L 180 146 L 180 380 Z" class="white outline"/>
+    <path d="M 7 370 L 7 240 L 20 229 L 79 148 L 124 143 L 172 153 L 172 370 Z" fill="#2e65b0" stroke="#1a4e8f" stroke-width="1.2"/>
+    <path d="M 12 229 L 23 235 L 84 147 L 73 141 Z" fill="#2f8bd3" stroke="#1b4f87" stroke-width="1"/>
+    <path d="M 19 230 L 26 232 L 80 152 L 75 149 Z" fill="#e8e1ca"/>
+    <path d="M 22 229 L 27 230 L 77 156 L 74 155 Z" fill="#071421"/>
+    <circle cx="101" cy="258" r="67" fill="#171a1d" stroke="#050607" stroke-width="1.6"/>
+    <circle cx="101" cy="258" r="61" fill="none" stroke="#343a40" stroke-width="4" stroke-dasharray="2.4 1.8"/>
+    <circle cx="101" cy="258" r="55" fill="#111417" stroke="#060708" stroke-width="1"/>
+    <circle cx="101" cy="258" r="23" fill="#7b8790" stroke="#d4dadc" stroke-width="1.2"/>
+    <circle cx="101" cy="258" r="13" fill="#2f78c4" stroke="#8cc8f5" stroke-width="1"/>
+    <path d="M 66 137 L 108 137 L 102 104 L 72 104 Z" fill="#22262b" stroke="#080a0c" stroke-width="1.3"/>
+    <rect x="62" y="97" width="50" height="18" rx="5" fill="#101316" stroke="#050607" stroke-width="1.1"/>
+    <path d="M 71 97 L 103 97 L 99 47 L 75 47 Z" fill="#181b1f" stroke="#050607" stroke-width="1.2"/>
+    <rect x="73" y="39" width="28" height="14" rx="4" fill="#0b0d0f" stroke="#050607" stroke-width="1"/>
+    <ellipse cx="87" cy="40" rx="14" ry="4" fill="#030405"/>
+    <path d="M 128 135 L 168 145 L 168 162 L 124 153 Z" fill="url(#steel)" stroke="#3c464d" stroke-width="1"/>
+    <rect x="137" y="143" width="25" height="13" rx="2" fill="#111417" stroke="#060708" stroke-width="0.8"/>
+    <path d="M 120 153 C 129 157 146 162 168 163" class="hidden"/>
+    <path d="M 171 151 C 208 131 216 104 208 77 L 199 77 L 199 113 C 198 133 185 151 166 162" fill="none" stroke="#14171b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 172 149 C 203 130 209 106 202 84 L 201 84 L 201 112 C 199 129 187 145 170 156" fill="none" stroke="#d5d9da" stroke-width="3" stroke-linecap="round"/>
+    <path class="dim" d="M 0 408 L 180 408" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 0 382 L 0 416 M 180 382 L 180 416"/>
+    <text class="dimtext" x="90" y="423" text-anchor="middle">180（机身深）</text>
+    <path class="dim" d="M -30 0 L -30 390" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M -37 0 L -23 0 M -37 390 L -23 390"/>
+    <text class="dimtext" x="-39" y="194" text-anchor="middle" transform="rotate(-90 -39 194)">390</text>
+    <path class="dim" d="M 198 146 L 198 326" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 191 146 L 205 146 M 191 326 L 205 326"/>
+    <text class="dimtext" x="211" y="240" transform="rotate(-90 211 240)">Ø135 手轮</text>
+    <path class="dim" d="M 8 218 A 23 23 0 0 1 31 232" fill="none" stroke="#c45a22" stroke-width="1.1"/>
+    <text class="dimtext" x="35" y="221">59° 面板</text>
+    <path d="M 8 380 L 8 202" stroke="#c45a22" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <text class="dimtext" x="13" y="378">250 机身</text>
+    <circle cx="118" cy="20" r="8" fill="#1f5fa8"/><text x="118" y="23" text-anchor="middle" class="callout">1</text>
+    <circle cx="232" cy="87" r="8" fill="#1f5fa8"/><text x="232" y="90" text-anchor="middle" class="callout">11</text>
+    <path d="M 224 87 L 174 148" class="dim"/>
+    <circle cx="180" cy="356" r="8" fill="#1f5fa8"/><text x="180" y="359" text-anchor="middle" class="callout">7</text>
+    <path d="M 172 353 L 154 318" class="dim"/>
+  </g>
+
+  <!-- TOP VIEW -->
+  <g transform="translate(100 960) scale(1.4)">
+    <text class="viewtitle" x="0" y="-20">俯视图 / TOP</text>
+    <path d="M 78 -20 L 78 -8 L 208 -8 L 208 -20" fill="none" stroke="#181b1f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 82 -18 L 82 -11 L 204 -11 L 204 -18" fill="none" stroke="#d7dbdd" stroke-width="3" stroke-linecap="round"/>
+    <rect x="0" y="0" width="290" height="180" rx="7" class="white outline"/>
+    <path d="M 250 8 Q 282 8 282 40 L 282 140 Q 282 172 250 172 L 250 8 Z" fill="#2e65b0" stroke="#1a4e8f" stroke-width="1"/>
+    <path d="M 57 139 L 233 139 L 233 172 L 57 172 Z" fill="#2f8bd3" opacity="0.95" stroke="#1b4f87" stroke-width="1"/>
+    <rect x="70" y="146" width="150" height="19" rx="3" fill="#e8e1ca" stroke="#adb5b8" stroke-width="0.8"/>
+    <rect x="78" y="151" width="134" height="11" rx="2" fill="#071421"/>
+    <rect x="94" y="21" width="102" height="55" rx="8" fill="#fbfaf6" stroke="#38444e" stroke-width="1.2"/>
+    <rect x="112" y="30" width="65" height="34" rx="4" fill="url(#steel)" stroke="#3d474e" stroke-width="0.9"/>
+    <rect x="133" y="39" width="24" height="17" rx="2" fill="#111417"/>
+    <circle cx="145" cy="68" r="36" fill="#21252a" stroke="#07090b" stroke-width="1.3"/>
+    <circle cx="145" cy="68" r="29" fill="#111417" stroke="#343b41" stroke-width="1.2"/>
+    <circle cx="145" cy="68" r="18" fill="#090b0d" stroke="#727d84" stroke-width="1.2"/>
+    <circle cx="145" cy="68" r="7" fill="#030405"/>
+    <rect x="290" y="23" width="40" height="135" rx="12" fill="#171a1d" stroke="#050607" stroke-width="1.3"/>
+    <path d="M 298 30 L 298 151 M 306 28 L 306 153 M 314 30 L 314 151 M 322 33 L 322 148" stroke="#4d555b" stroke-width="1.1"/>
+    <rect x="290" y="78" width="16" height="26" rx="3" fill="#7b8790"/>
+    <circle cx="24" cy="22" r="8" fill="#171a1d"/>
+    <circle cx="266" cy="22" r="8" fill="#171a1d"/>
+    <circle cx="24" cy="158" r="8" fill="#171a1d"/>
+    <circle cx="266" cy="158" r="8" fill="#171a1d"/>
+    <path d="M 145 2 L 145 191 M 3 90 L 287 90" class="center"/>
+    <path class="dim" d="M 0 205 L 290 205" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 0 190 L 0 213 M 290 190 L 290 213"/>
+    <text class="dimtext" x="145" y="220" text-anchor="middle">290</text>
+    <path class="dim" d="M 350 0 L 350 180" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path class="dim" d="M 343 0 L 357 0 M 343 180 L 357 180"/>
+    <text class="dimtext" x="362" y="95" transform="rotate(-90 362 95)">180</text>
+    <path class="dim" d="M 290 195 L 330 195" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text class="dimtext" x="310" y="201" text-anchor="middle">+40</text>
+    <circle cx="196" cy="37" r="8" fill="#1f5fa8"/><text x="196" y="40" text-anchor="middle" class="callout">12</text>
+    <path d="M 188 42 L 177 46" class="dim"/>
+    <circle cx="66" cy="151" r="8" fill="#1f5fa8"/><text x="66" y="154" text-anchor="middle" class="callout">3</text>
+    <path d="M 74 151 L 78 153" class="dim"/>
+    <circle cx="345" cy="90" r="8" fill="#1f5fa8"/><text x="345" y="93" text-anchor="middle" class="callout">7</text>
+  </g>
+
+  <!-- LEGEND -->
+  <g transform="translate(1120 235)">
+    <text class="viewtitle" x="0" y="0">部件编号</text>
+    <line x1="0" y1="16" x2="390" y2="16" stroke="#1e5da8" stroke-width="2"/>
+    <g class="note">
+      <text x="0" y="46"><tspan class="notebold">01</tspan>  目镜 / 视度调节</text>
+      <text x="0" y="78"><tspan class="notebold">02</tspan>  调节孔（校准螺钉）</text>
+      <text x="0" y="110"><tspan class="notebold">03</tspan>  彩色液晶触摸屏</text>
+      <text x="0" y="142"><tspan class="notebold">04</tspan>  单位选择键</text>
+      <text x="0" y="174"><tspan class="notebold">05</tspan>  测试键</text>
+      <text x="0" y="206"><tspan class="notebold">06</tspan>  保存键</text>
+      <text x="0" y="238"><tspan class="notebold">07</tspan>  调节手轮</text>
+      <text x="0" y="270"><tspan class="notebold">08</tspan>  历史数据键</text>
+      <text x="0" y="302"><tspan class="notebold">09</tspan>  系统设置键</text>
+      <text x="0" y="334"><tspan class="notebold">10</tspan>  测量校准键</text>
+      <text x="0" y="366"><tspan class="notebold">11</tspan>  折射棱镜部件</text>
+      <text x="0" y="398"><tspan class="notebold">12</tspan>  聚光照明部件（灯臂，非提手）</text>
+    </g>
+    <line x1="0" y1="422" x2="390" y2="422" stroke="#c9c5b9"/>
+    <text class="notebold" x="0" y="450">建模坐标约定</text>
+    <g class="note">
+      <text x="0" y="478">X：宽度 0 → 290 mm</text>
+      <text x="0" y="504">Y：高度 0 → 390 mm（含目镜）</text>
+      <text x="0" y="530">Z：深度 0 → 180 mm（前面 → 后面）</text>
+      <text x="0" y="556">手轮外凸：约 +40 mm</text>
+      <text x="0" y="582">面板倾角：约 59°（相对水平）</text>
+    </g>
+    <line x1="0" y1="606" x2="390" y2="606" stroke="#c9c5b9"/>
+    <text class="notebold" x="0" y="634">资料与口径</text>
+    <g class="note">
+      <text x="0" y="662">厂商说明书：290 × 180 × 390 mm，9 kg</text>
+      <text x="0" y="688">经销商页面：330 × 180 × 380 mm，10 kg</text>
+      <text x="0" y="714">本图采用说明书外形尺寸；</text>
+      <text x="0" y="740">屏幕、目镜、手轮尺寸为按照片比例估算。</text>
+      <text x="0" y="766">三视图为教学仿真重建，不是原厂工程图。</text>
+    </g>
+    <rect x="0" y="798" width="390" height="86" rx="6" fill="#e9eef3" stroke="#b7c4ce"/>
+    <text class="notebold" x="16" y="824">关键功能</text>
+    <text class="note" x="16" y="848">nD 1.30000–1.72000 · Brix 0–100%</text>
+    <text class="note" x="16" y="870">589 nm LED · RS232/USB · 500 组存储</text>
+  </g>
+
+  <line x1="76" y1="1300" x2="1522" y2="1300" stroke="#c9c5b9"/>
+  <text class="note" x="76" y="1327">参考：WYA-3S 使用说明书（仪电物光，Q31/0104000005C046）· 产品实物照片 · 经销商公开参数页。仅用于教学仿真，尺寸以实物为准。</text>
+  <text class="mono" x="1522" y="1327" text-anchor="end" font-size="13" fill="#7a858e">REV 01 · 2026-12-08</text>
+</svg>

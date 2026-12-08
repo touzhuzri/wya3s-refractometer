@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WYA-3S 数字阿贝折射仪 · 教学仿真</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="stage">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">仪电物光 · 数字阿贝折射仪</p>
+              <h1>WYA-3S 教学仿真</h1>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span id="statusPill" class="pill pill-idle">待机</span>
+            <span class="disclaimer">教学仿真，非原厂软件</span>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport" aria-busy="true">
+          <canvas id="world" aria-label="WYA-3S 三维教学场景"></canvas>
+          <p id="error" role="alert" hidden></p>
+          <nav id="views" aria-label="相机视角"></nav>
+          <div id="tooltip" hidden></div>
+          <div id="partInfo" class="part-info" hidden>
+            <button id="partClose" type="button" aria-label="关闭部件说明">×</button>
+            <h2 id="partTitle">部件说明</h2>
+            <p id="partDesc"></p>
+          </div>
+          <div id="hintBar" class="hint-bar" role="status">当前应先完成：接通电源</div>
+          <p class="scene-note">拖动旋转 · 滚轮缩放 · 点击部件查看说明</p>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section class="card step-card" aria-labelledby="stepTitle">
+          <p class="step-kicker"><span id="stepKicker">步骤 01 / 12</span><span id="sampleTag">样品：20% 葡萄糖溶液</span></p>
+          <h2 id="stepTitle">接通电源</h2>
+          <p id="stepDesc"></p>
+          <button id="actionBtn" type="button" class="primary-btn">接通电源</button>
+          <p id="stepHint" class="step-hint"></p>
+          <div id="wheelControl" class="wheel-control" hidden>
+            <label for="wheelSlider">调节手轮</label>
+            <input id="wheelSlider" type="range" min="-100" max="100" step="1" value="-85" disabled />
+            <span id="wheelVal">分界线在视场外</span>
+            <p class="wheel-tip">拖动滑块（或在场景中上下拖动手轮），使明暗分界线与十字线交点重合。</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="eyeTitle">
+          <h3 id="eyeTitle">目镜视野</h3>
+          <div class="eye-wrap">
+            <canvas id="eyeView" width="240" height="240" aria-label="目镜视野示意"></canvas>
+            <p id="eyeCaption">尚未开机：视场黑暗。</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="resultTitle">
+          <h3 id="resultTitle">测量结果</h3>
+          <p class="result-value"><span id="resultValue">—</span><span id="resultUnit" class="result-unit">nD</span></p>
+          <p id="resultMeta" class="result-meta">完成第 09 步「测试」后显示读数；温度 20.0 °C 为教学样品温度。</p>
+          <div class="result-actions">
+            <button id="btnSave" type="button" disabled>保存本次结果</button>
+            <button id="btnUnit" type="button" disabled>切换单位 nD / Brix</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="historyTitle">
+          <h3 id="historyTitle">历史记录（本次会话）</h3>
+          <ul id="historyList" class="history-list"></ul>
+          <p id="historyEmpty" class="muted">暂无记录。完成测量并按「保存」后在此显示，仅保存在当前页面会话内。</p>
+        </section>
+
+        <section class="card" aria-labelledby="stepsTitle">
+          <h3 id="stepsTitle">操作流程</h3>
+          <ol id="stepList" class="step-list"></ol>
+        </section>
+
+        <details class="card details-card">
+          <summary>安全与维护提示</summary>
+          <ul class="safety-list">
+            <li>棱镜表面必须清洁；残留样品会影响下一次测量准确度。</li>
+            <li>仪器严禁测试腐蚀性较强的样品；残留样品须用酒精或水小心清洁。</li>
+            <li>后部 U 形件是聚光照明灯臂，不是提手；搬移时托住仪器底部，不要提灯臂。</li>
+            <li>固体样品需抛光平面并使用接触液；溴代萘有弱腐蚀性，避免入口、入眼——本仿真不模拟其实际接触操作。</li>
+            <li>不使用时清洁棱镜并盖防尘罩；不要自行拆装仪器。</li>
+          </ul>
+        </details>
+
+        <details class="card details-card">
+          <summary>校准参考（纯水）</summary>
+          <p class="muted">说明书校准支路：清洁棱镜、滴加蒸馏水、合上棱镜待温度稳定，对准分界线后按「测量校准」。20 °C 时纯水标准值 nD = 1.33299（25 °C：1.33250；30 °C：1.33193）。如有偏差，用钟表螺丝刀经调节孔微调十字线；本仿真仅作提示。</p>
+        </details>
+
+        <p class="controls">
+          <button id="control" type="button">重新开始</button>
+          <button id="reset" type="button">重置视角</button>
+        </p>
+        <p class="foot-note">依据：《WYA-3S 数字阿贝折射仪使用说明书》（仪电物光）结构图与操作步骤。外形 290 × 180 × 390 mm（说明书口径）。教学仿真，非原厂软件，结果不可用于真实实验报告。</p>
+      </aside>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
