@@ -1,7 +1,7 @@
 // main.js - WYA-3S 教学仿真主控: 渲染循环 + 12 步状态机 + 目镜视野 + 3D 点击
 import * as THREE from 'three';
 import { createScene } from './scene.js';
-import { PART_INFO } from './instrument.js';
+import { PART_INFO, screenKeyAtUV } from './instrument.js';
 import { installViewer } from './rigs/viewer-contract.js';
 import { createCameraRig } from './rigs/camera-orbit-follow.js';
 import { createStudioRig } from './rigs/lighting-studio.js';
@@ -75,13 +75,13 @@ const STEPS = [
   { id: 'openPrism', title: '打开棱镜并移走擦镜纸', action: '打开折射棱镜盖，移走擦镜纸', desc: '打开折射棱镜部件，移走放在两棱镜之间的擦镜纸，防止关棱镜时硬粒划伤工作表面。擦镜纸只需单层。' },
   { id: 'clean', title: '清洁上下棱镜', action: '用水或酒精清洁上下棱镜', desc: '检查上、下棱镜表面，用水或酒精小心清洁并擦干。残留样品会影响下一次测量。' },
   { id: 'sample', title: '滴加样品并合盖', action: '滴 1–2 滴样品，合上棱镜盖', desc: '用干净滴管吸取 1–2 滴液体样品（20% 葡萄糖溶液，教学示例）滴到下方棱镜工作表面上，然后盖上进光棱镜。' },
-  { id: 'illuminate', title: '调整聚光照明', action: '旋转后方灯臂，照亮滴料台', desc: '旋转后方 U 形灯臂和聚光镜筒，让灯光均匀照到可开盖的后方滴料台（进光棱镜）表面（说明书步骤 5）。' },
+  { id: 'illuminate', title: '调整聚光照明', action: '转动后部灯支架，照亮滴料台', desc: '转动后方单柱灯支架和聚光镜筒，让灯光均匀照到可开盖的后方滴料台（进光棱镜）表面（说明书步骤 5）。' },
   { id: 'focus', title: '目镜对焦', action: '调节目镜视度，使十字线清晰', desc: '通过目镜观察视场，在明亮视场下旋转目镜调节视度，看清中央十字线（说明书步骤 6）。' },
   { id: 'boundary', title: '手轮：分界线进入视场', action: '旋转调节手轮', desc: '通过目镜观察，同时旋转调节手轮，使明暗分界线落在十字线视场中：视场暗时逆时针转，亮时顺时针转。明亮区域在视场顶部。', slider: true },
   { id: 'align', title: '手轮：分界线对准十字线交点', action: '微调手轮精确对准', desc: '调节聚光镜使明暗反差良好，再旋转调节手轮，使明暗分界线准确对准十字线交点（说明书步骤 8）。接近交点时有轻微吸附。', slider: true },
-  { id: 'test', title: '按「测试」键', action: '按「测试」键', desc: '按主界面「测试」键，数据区显示「------」，数秒后显示被测样品数值（20.0 °C）。' },
-  { id: 'unit', title: '切换单位 nD / Brix', action: '按「单位」键切换单位', desc: '按下数值后的白色键弹出单位选择，按需求在 nD 与 Brix（%）之间切换。本次样品：nD 1.36394 / Brix 24.8%。' },
-  { id: 'save', title: '按「保存」键', action: '按「保存」键记录数据', desc: '按主界面「保存」键记录本次测量数据，之后可在「历史数据」中查看（本仿真仅保存于本次会话）。' },
+  { id: 'test', title: '按「测试」键', action: '在屏幕下方按「测试」键', desc: '点击液晶屏下方唯一高亮的「测试」键，数据区显示「------」，数秒后显示被测样品数值（20.0 °C）。', screenKey: 'test', screenLabel: '测试', screenHint: '屏幕下方' },
+  { id: 'unit', title: '切换单位 nD / Brix', action: '在读数右侧按「单位」键', desc: '点击主读数右侧唯一高亮的白色「单位」键，将单位从 nD 切换到 Brix（%）。本次样品：nD 1.36394 / Brix 24.8%。', screenKey: 'unit', screenLabel: '单位', screenHint: '读数右侧白色键' },
+  { id: 'save', title: '按「保存」键', action: '在屏幕右侧按「保存」键', desc: '点击液晶屏右侧唯一高亮的「保存」键，记录本次测量数据；之后可在「历史数据」中查看（本仿真仅保存于本次会话）。', screenKey: 'save', screenLabel: '保存', screenHint: '屏幕右侧' },
   { id: 'finish', title: '清洁棱镜并结束', action: '取出样品，清洁棱镜结束', desc: '样品测量结束后，必须用酒精或水（溶液样品）小心清洁上下棱镜表面，再盖防尘罩。本次测量完成。' },
 ];
 
@@ -112,7 +112,6 @@ const els = {
   action: $('#actionBtn'), hint: $('#stepHint'), hintBar: $('#hintBar'),
   wheelControl: $('#wheelControl'), wheelSlider: $('#wheelSlider'), wheelVal: $('#wheelVal'),
   eyeCaption: $('#eyeCaption'), resultValue: $('#resultValue'), resultUnit: $('#resultUnit'), resultMeta: $('#resultMeta'),
-  btnSave: $('#btnSave'), btnUnit: $('#btnUnit'),
   historyList: $('#historyList'), historyEmpty: $('#historyEmpty'), stepList: $('#stepList'),
   partInfo: $('#partInfo'), partTitle: $('#partTitle'), partDesc: $('#partDesc'), tooltip: $('#tooltip'),
 };
@@ -137,6 +136,7 @@ function updateUI() {
   const s = currentStep();
   const done = state.step > STEPS.length;
   const sliderStep = !!(s && s.slider);
+  const screenStep = !!(s && s.screenKey);
   const [label, cls] = statusText();
   els.status.textContent = label;
   els.status.className = 'pill ' + cls;
@@ -145,21 +145,30 @@ function updateUI() {
   els.desc.textContent = done
     ? '已完成全部操作：清洁棱镜后测量结束。点击「重新开始」可再次练习。'
     : s.desc;
-  els.action.disabled = done || state.busy || sliderStep;
-  els.action.textContent = state.busy ? '操作进行中…' : (done ? '流程已完成' : (sliderStep ? '请用下方手轮完成本步' : s.action));
-  els.hint.textContent = done ? '' : (sliderStep ? '本步只接受手轮操作：拖动下方滑块，或在 3D 场景中上下拖动黑色手轮。' : `当前应先完成：${s.title}`);
+  els.action.disabled = done || state.busy || sliderStep || screenStep;
+  els.action.textContent = state.busy
+    ? '操作进行中…'
+    : (done ? '流程已完成' : (sliderStep ? '请用下方手轮完成本步' : (screenStep ? `请在屏幕点击「${s.screenLabel}」键` : s.action)));
+  els.hint.textContent = done
+    ? ''
+    : (sliderStep
+      ? '本步只接受手轮操作：拖动下方滑块，或在 3D 场景中上下拖动黑色手轮。'
+      : (screenStep
+        ? `本步只接受仪器屏幕上的「${s.screenLabel}」键（${s.screenHint}），屏幕已用黄色高亮。切换「正面」视角更好操作。`
+        : `当前应先完成：${s.title}`));
   els.wheelControl.hidden = done || !sliderStep;
   const sliderActive = !!(s && s.slider) && !state.busy;
   els.wheelSlider.disabled = !sliderActive;
-  els.btnUnit.disabled = !(state.measured && !state.completed && (state.step === 10 || state.step === 11));
-  els.btnSave.disabled = !(state.measured && !state.completed && !state.saved && state.step === 11);
   // 清单
   for (const li of els.stepList.children) {
     const n = Number(li.dataset.step);
     li.classList.toggle('done', n < state.step);
     li.classList.toggle('current', n === state.step);
   }
-  toast(done ? '测量完成：棱镜已清洁。教学仿真，非原厂软件。' : `当前应先完成：${s.title}`);
+  toast(done
+    ? '测量完成：棱镜已清洁。教学仿真，非原厂软件。'
+    : (screenStep ? `请在${s.screenHint}点击「${s.screenLabel}」键。` : `当前应先完成：${s.title}`));
+  instrument.screen.setTargetKey(s?.screenKey || null);
   updateWheelLabel();
   updateResult();
   drawEye();
@@ -237,6 +246,7 @@ function doFocus() {
   advance();
 }
 function doTest() {
+  if (state.step !== 9 || state.busy) return;
   state.busy = true; updateUI();
   instrument.screen.measuring(state.unit);
   later(() => {
@@ -246,14 +256,11 @@ function doTest() {
   }, 1100);
 }
 function doUnit() {
-  if (!state.measured || state.completed) return;
+  if (state.step !== 10 || !state.measured || state.completed) return;
   state.unit = state.unit === 'nD' ? 'Brix' : 'nD';
-  const first = !state.unitSwitched;
   state.unitSwitched = true;
   instrument.screen.measured(state.unit, state.saved);
-  updateResult(); drawEye();
-  if (state.step === 10 && first) advance();
-  else updateUI();
+  advance();
 }
 function doSave() {
   if (!state.measured || state.saved || state.step !== 11) return;
@@ -279,17 +286,15 @@ function doFinish() {
   });
 }
 
-const ACTION_BY_STEP = { 1: doPower, 2: doOpenPrism, 3: doClean, 4: doSample, 5: doIlluminate, 6: doFocus, 9: doTest, 10: () => doUnit(), 11: doSave, 12: doFinish };
+const ACTION_BY_STEP = { 1: doPower, 2: doOpenPrism, 3: doClean, 4: doSample, 5: doIlluminate, 6: doFocus, 12: doFinish };
 function runCurrentAction() {
   if (state.busy || state.step > 12) return;
+  if (MODES[state.step] !== 'button') return;
   const fn = ACTION_BY_STEP[state.step];
-  if (MODES[state.step] === 'slider') return; // 7/8 步由滑块推进
   if (fn) fn();
 }
-const MODES = Object.fromEntries(STEPS.map((s, i) => [i + 1, s.slider ? 'slider' : 'button']));
+const MODES = Object.fromEntries(STEPS.map((s, i) => [i + 1, s.slider ? 'slider' : (s.screenKey ? 'screen' : 'button')]));
 els.action.addEventListener('click', runCurrentAction);
-els.btnUnit.addEventListener('click', () => { if (state.step === 10 || state.step === 11) doUnit(); });
-els.btnSave.addEventListener('click', doSave);
 
 // ---------------- 手轮 / 目镜 ----------------
 function boundaryOffsetPx() { return state.wheel * 1.5; }
@@ -416,23 +421,39 @@ function showPart(partId) {
 }
 $('#partClose').addEventListener('click', () => { els.partInfo.hidden = true; });
 
+function handleScreenKey(keyId) {
+  if (state.busy) return;
+  const s = state.step;
+  if (keyId === 'test') {
+    if (s === 9) doTest();
+    else if (state.measured) toast('「测试」已在第 09 步完成，本步不用再按。');
+    else toast(`当前应先完成「${currentStep()?.title || '流程'}」，「测试」键暂不生效。`);
+    return;
+  }
+  if (keyId === 'unit') {
+    if (s === 10) doUnit();
+    else if (s === 11) toast('单位已在第 10 步设定；第 11 步请按屏幕右侧的「保存」键。');
+    else toast('「单位」键只在第 10 步切换 nD / Brix 时生效。');
+    return;
+  }
+  if (keyId === 'save') {
+    if (s === 11) doSave();
+    else toast('「保存」键只在第 11 步保存本次测量结果时生效。');
+    return;
+  }
+  if (keyId === 'history') { toast('本会话历史见右侧面板；当前步骤不需要按「历史」键。'); return; }
+  toast('该屏幕按键仅作教学展示，当前步骤不需要操作。');
+}
+
 // 部件 -> 当前步骤动作映射 (与面板按钮共用同一状态机)
 function partAction(partId, hit) {
   const s = state.step;
   const wrong = () => toast(`当前应先完成「${currentStep()?.title || '流程'}」，该部件仅查看说明，不会推进步骤。`);
   if (partId === 'screen' && hit?.uv) {
-    const { x, y } = hit.uv;
-    if (y < 0.2 && x > 0.6) { // 底部 测试 / 单位
-      if (x < 0.82) { if (s === 9) doTest(); else if (state.measured) toast('「测试」仅在第 09 步执行。'); else wrong(); }
-      else { if (s === 10 || s === 11) doUnit(); else wrong(); }
-      return;
-    }
-    if (x > 0.8) {
-      const band = y > 0.78 ? '测量校准' : y > 0.58 ? '系统设置' : y > 0.38 ? '保存' : '历史';
-      if (band === '保存' && s === 11) { doSave(); return; }
-      toast(`屏幕「${band}」键：${band === '保存' ? '请在第 11 步保存。' : band === '历史' ? '本会话历史见右侧面板。' : '本教学流程以右侧面板步骤为准。'}`);
-      return;
-    }
+    if (!hit.object?.userData?.screenSurface) { toast('请点击深色液晶屏上的按键区域。'); return; }
+    const key = screenKeyAtUV(hit.uv);
+    if (!key) { toast('这里是读数显示区；请点击屏幕上带文字的高亮按键。'); return; }
+    handleScreenKey(key.id);
     return;
   }
   switch (partId) {
@@ -553,6 +574,10 @@ addEventListener('pagehide', () => {
 
 updateUI();
 if (import.meta.env.DEV) {
-  window.__wya = { instrument, world, setWheel, partAction, getState: () => ({ ...state }) };
+  window.__wya = {
+    instrument, world, setWheel, partAction, screenKeyAtUV,
+    pressScreenKey: handleScreenKey,
+    getState: () => ({ ...state }),
+  };
 }
 requestAnimationFrame(frame);

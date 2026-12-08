@@ -211,7 +211,7 @@
       <text x="0" y="302"><tspan class="notebold">09</tspan>  系统设置键</text>
       <text x="0" y="334"><tspan class="notebold">10</tspan>  测量校准键</text>
       <text x="0" y="366"><tspan class="notebold">11</tspan>  折射棱镜部件</text>
-      <text x="0" y="398"><tspan class="notebold">12</tspan>  聚光照明部件（灯臂，非提手）</text>
+      <text x="0" y="398"><tspan class="notebold">12</tspan>  聚光照明部件（单柱灯支架，非提手）</text>
     </g>
     <line x1="0" y1="422" x2="390" y2="422" stroke="#c9c5b9"/>
     <text class="notebold" x="0" y="450">建模坐标约定</text>

@@ -6,20 +6,44 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export const PART_INFO = {
   power: { name: '电源开关', desc: '仪器背部组合插座上的电源开关。按下后聚光照明灯亮，液晶触摸屏显示测量界面（说明书操作步骤 1）。也可点击右侧面板的当前步骤按钮。' },
   powerLed: { name: '电源指示灯', desc: '电源接通后点亮的指示灯。点击可执行第 01 步「接通电源」。' },
-  screen: { name: '彩色液晶触摸屏', desc: '显示当前温度、折射率读数与单位。可点击屏幕右侧的「测试」「单位」键（与右侧面板按钮触发同一动作），其余按键仅显示说明。' },
+  screen: { name: '彩色液晶触摸屏', desc: '显示当前温度、折射率读数与单位。第 09–11 步分别只接受屏幕下方的「测试」键、读数右侧的白色「单位」键和右侧的「保存」键。' },
   handwheel: { name: '调节手轮', desc: '旋转调节手轮可使目镜视野中的明暗分界线移动（说明书步骤 6、8）。在第 07–08 步可拖动滑块或直接上下拖动手轮。' },
   eyepiece: { name: '目镜 / 视度调节', desc: '通过目镜观察视场并旋转目镜调节视度，使十字线清晰（说明书步骤 6）。' },
   adjustHole: { name: '调节孔（校准螺钉）', desc: '纯水校准时如读数有偏差，用钟表螺丝刀经此孔微调十字线位置。本仿真仅展示位置与提示，不模拟螺丝旋转。' },
   prism: { name: '折射棱镜部件', desc: '上为进光棱镜（带铰链盖），下为折射棱镜，中间为恒温通水结构。打开盖板后可清洁上下棱镜表面并滴加样品（说明书步骤 2–4）。' },
   prismCover: { name: '进光棱镜盖', desc: '铰接在后缘的上棱镜盖。液体样品测定时需盖上；固体样品测定时不盖。点击按当前步骤执行开盖 / 加样 / 清洁。' },
   tissue: { name: '擦镜纸', desc: '仪器不使用时放在两棱镜之间，防止关棱镜时细小硬粒划伤工作表面。打开棱镜后应先移走这张单层擦镜纸（说明书步骤 2）。' },
-  lamp: { name: '聚光照明部件', desc: '后部 U 形摆臂是灯臂，不是提手；灯筒经金色接头安装在摆臂上，为可开盖的后方滴料台（进光棱镜）提供照明。旋转摆臂和镜筒，使进光面获得均匀光（说明书步骤 5）。搬移仪器时不要提灯臂。' },
+  lamp: { name: '聚光照明部件', desc: '后部是单柱灯支架，不是提手；灯筒经金色接头安装在短横臂上，为可开盖的后方滴料台（进光棱镜）提供照明。转动支架和镜筒，使进光面获得均匀光（说明书步骤 5）。搬移仪器时应托住底部，不要提灯支架。' },
   foot: { name: '脚垫', desc: '底部四个黑色橡胶脚垫。' },
   sidePanel: { name: '蓝色侧板', desc: '沿机身楔形轮廓内缩的蓝色侧板，白色包边。调节手轮安装在其上。' },
   dropper: { name: '滴管', desc: '用干净滴管吸取 1–2 滴液体样品，滴到下方折射棱镜的工作表面上（说明书步骤 4）。' },
   bottle: { name: '样品瓶', desc: '教学样品：20% 葡萄糖溶液（教学示例）。本仿真不用于真实实验报告。' },
   body: { name: '机身', desc: '白色楔形壳体，外形尺寸 290 × 180 × 390 mm（含目镜），约 9 kg（说明书口径）。' },
 };
+
+const LCD_W = 512;
+const LCD_H = 256;
+
+// 屏幕按键的绘制区域与命中区域共用同一份坐标，避免“看得到但点不到”。
+export const SCREEN_KEY_AREAS = [
+  { id: 'test', label: '测试', x: 300, y: 196, w: 96, h: 40 },
+  { id: 'unit', label: '单位', x: 326, y: 104, w: 72, h: 40 },
+  { id: 'calibrate', label: '测量校准', x: 410, y: 40, w: 86, h: 38 },
+  { id: 'settings', label: '系统设置', x: 410, y: 88, w: 86, h: 38 },
+  { id: 'save', label: '保存', x: 410, y: 136, w: 86, h: 38 },
+  { id: 'history', label: '历史', x: 410, y: 184, w: 86, h: 38 },
+];
+
+const SCREEN_KEYS = Object.fromEntries(SCREEN_KEY_AREAS.map(key => [key.id, key]));
+
+export function screenKeyAtUV(uv) {
+  if (!uv) return null;
+  const px = uv.x * LCD_W;
+  const py = (1 - uv.y) * LCD_H;
+  return SCREEN_KEY_AREAS.find(key =>
+    px >= key.x && px <= key.x + key.w && py >= key.y && py <= key.y + key.h
+  ) || null;
+}
 
 const damp = (cur, target, lambda, dt) => THREE.MathUtils.damp(cur, target, lambda, dt);
 const easeInOut = t => t * t * (3 - 2 * t);
@@ -137,8 +161,44 @@ export function createInstrument() {
   const lcdMat = new THREE.MeshStandardMaterial({ map: lcd.texture, roughness: 0.62, metalness: 0.0, envMapIntensity: 0.06, emissive: 0xffffff, emissiveMap: lcd.texture, emissiveIntensity: 0 });
   const lcdMesh = mesh(new THREE.PlaneGeometry(0.138, 0.064), lcdMat, panelGroup, -0.006, -0.007, 0.0102, 'screen');
   lcdMesh.castShadow = false;
+  lcdMesh.userData.screenSurface = true;
+
+  let activeTargetKey = null;
+  let lastScreen = null;
+
+  function drawKey(key, options = {}) {
+    const { ctx } = lcd;
+    const target = activeTargetKey === key.id;
+    const cx = key.x + key.w / 2;
+    const cy = key.y + key.h / 2;
+    ctx.save();
+    if (target) {
+      ctx.shadowColor = '#ffd84d';
+      ctx.shadowBlur = 14;
+    }
+    ctx.fillStyle = target ? '#f0c84c' : (options.fill ?? '#2f6db4');
+    ctx.beginPath(); ctx.roundRect(key.x, key.y, key.w, key.h, 6); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = target ? '#fff0a6' : (options.stroke ?? 'rgba(180,220,255,0.65)');
+    ctx.lineWidth = target ? 3 : 1.5;
+    ctx.stroke();
+    ctx.fillStyle = target ? '#111a2a' : (options.text ?? '#eaf4ff');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (key.id === 'unit') {
+      ctx.font = '600 9px sans-serif';
+      ctx.fillText('单位', cx, cy - 7);
+      ctx.font = '700 18px sans-serif';
+      ctx.fillText(options.unitText || 'nD', cx, cy + 10);
+    } else {
+      ctx.font = `${key.id === 'test' ? '600 17px' : '600 15px'} sans-serif`;
+      ctx.fillText(key.label, cx, cy + 1);
+    }
+    ctx.restore();
+  }
 
   function drawScreen(s = {}) {
+    lastScreen = s;
     const { ctx } = lcd; const W = 512, H = 256;
     ctx.clearRect(0, 0, W, H);
     if (s.state === 'off') {
@@ -159,10 +219,7 @@ export function createInstrument() {
     // 主读数
     ctx.fillStyle = '#d9e021'; ctx.font = '700 62px "Courier New", monospace'; ctx.textAlign = 'left';
     ctx.fillText(s.value ?? '1.33266', 22, 145);
-    // 单位白键
     const unit = s.unit ?? 'nD';
-    ctx.fillStyle = '#eef2f5'; ctx.beginPath(); ctx.roundRect(322, 108, 62, 34, 5); ctx.fill();
-    ctx.fillStyle = '#10233d'; ctx.font = '700 19px sans-serif'; ctx.fillText(unit === 'Brix' ? 'Brix' : 'nD', 334, 132);
     if (s.saved) {
       ctx.fillStyle = '#2e9e5b'; ctx.beginPath(); ctx.roundRect(22, 162, 92, 26, 13); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.font = '600 14px sans-serif'; ctx.fillText('✓ 已保存', 36, 180);
@@ -170,18 +227,15 @@ export function createInstrument() {
     if (s.state === 'done') {
       ctx.fillStyle = '#7fc4e8'; ctx.font = '600 15px sans-serif'; ctx.fillText('测量完成', 22, 182);
     }
-    // 右侧按键列
-    const keys = ['测量校准', '系统设置', '保存', '历史'];
-    ctx.textAlign = 'center';
-    keys.forEach((k, i) => {
-      const y = 44 + i * 52;
-      ctx.fillStyle = '#2f6db4'; ctx.beginPath(); ctx.roundRect(410, y, 86, 40, 6); ctx.fill();
-      ctx.strokeStyle = 'rgba(180,220,255,0.65)'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#eaf4ff'; ctx.font = '600 15px sans-serif'; ctx.fillText(k, 453, y + 26);
-    });
-    // 底部 测试 / 单位
-    ctx.fillStyle = '#24548c'; ctx.beginPath(); ctx.roundRect(410, 208, 86, 36, 6); ctx.fill();
-    ctx.fillStyle = '#eaf4ff'; ctx.font = '600 17px sans-serif'; ctx.fillText('测试', 453, 232);
+    // 单位白键：读数右侧，第 10 步唯一有效按键
+    drawKey(SCREEN_KEYS.unit, { fill: '#eef2f5', text: '#10233d', stroke: 'rgba(255,255,255,0.9)', unitText: unit === 'Brix' ? 'Brix' : 'nD' });
+    // 右侧功能键：保存键单独占一行，避免与底部测试键重叠
+    drawKey(SCREEN_KEYS.calibrate);
+    drawKey(SCREEN_KEYS.settings);
+    drawKey(SCREEN_KEYS.save);
+    drawKey(SCREEN_KEYS.history);
+    // 底部测试键：与右侧历史键完全分离，第 09 步唯一有效按键
+    drawKey(SCREEN_KEYS.test, { fill: '#24548c' });
     ctx.fillStyle = 'rgba(220,235,250,0.75)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('上海仪电物光仪器有限公司 · 教学仿真，非原厂软件', 18, 238);
     ctx.fillStyle = 'rgba(160,210,255,0.5)'; ctx.fillText(new Date().toISOString().slice(0, 10), 430, 22);
@@ -288,7 +342,7 @@ export function createInstrument() {
   coverPivot.traverse(o => { if (o.isMesh) o.userData.partId = 'prismCover'; });
   tissue.userData.partId = 'tissue';
 
-  // ---------- 聚光照明部件：后部 U 形摆臂 + 灯筒 ----------
+  // ---------- 聚光照明部件：后部单柱灯支架 + 灯筒 ----------
   const lampBasePos = new THREE.Vector3(0.072, 0.252, -0.073);
   // 固定在顶台上的滑轨 / 底座
   mesh(new RoundedBoxGeometry(0.118, 0.012, 0.036, 2, 0.004), M.darkSteel, group, lampBasePos.x, lampBasePos.y + 0.001, lampBasePos.z, 'lamp');
@@ -299,15 +353,12 @@ export function createInstrument() {
   group.add(lampArm);
   mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.022, 24), M.darkSteel, lampArm, 0, 0.011, 0, 'lamp');
 
-  // U 形摆臂（X-Y 平面），内嵌浅色饰条；它不是提手
+  // 单柱灯支架：一根立柱 + 一段短横臂，保持支架感，不做成提手
   const bracketZ = -0.018;
-  for (const sx of [-1, 1]) {
-    mesh(new RoundedBoxGeometry(0.022, 0.095, 0.015, 2, 0.007), M.blackPlastic, lampArm, sx * 0.041, 0.05, bracketZ, 'lamp');
-    mesh(new RoundedBoxGeometry(0.006, 0.082, 0.002, 1, 0.001), M.lightStrip, lampArm, sx * 0.041, 0.05, bracketZ + 0.0085, 'lamp');
-  }
-  mesh(new RoundedBoxGeometry(0.104, 0.022, 0.015, 2, 0.008), M.blackPlastic, lampArm, 0, 0.094, bracketZ, 'lamp');
-  mesh(new RoundedBoxGeometry(0.088, 0.006, 0.002, 1, 0.001), M.lightStrip, lampArm, 0, 0.094, bracketZ + 0.0085, 'lamp');
-  mesh(new THREE.SphereGeometry(0.0115, 20, 16), M.blackPlastic, lampArm, -0.043, 0.088, bracketZ, 'lamp');
+  mesh(new RoundedBoxGeometry(0.022, 0.09, 0.017, 2, 0.006), M.blackPlastic, lampArm, 0, 0.045, bracketZ, 'lamp');
+  mesh(new RoundedBoxGeometry(0.005, 0.074, 0.002, 1, 0.001), M.lightStrip, lampArm, 0, 0.045, bracketZ + 0.0095, 'lamp');
+  mesh(new RoundedBoxGeometry(0.052, 0.016, 0.017, 2, 0.006), M.blackPlastic, lampArm, -0.024, 0.086, bracketZ, 'lamp');
+  mesh(new THREE.SphereGeometry(0.0115, 20, 16), M.blackPlastic, lampArm, -0.047, 0.086, bracketZ, 'lamp');
 
   const lampHead = new THREE.Group();
   lampHead.position.set(-0.043, 0.088, 0.003);
@@ -511,6 +562,11 @@ export function createInstrument() {
     setFocused(on) { anim.focusTarget = on ? 1 : 0; },
     setHandwheel(deg) { wheelSpin.rotation.x = THREE.MathUtils.degToRad(deg); },
     screen: {
+      setTargetKey(key) {
+        if (activeTargetKey === key) return;
+        activeTargetKey = key;
+        if (lastScreen) drawScreen(lastScreen);
+      },
       standby() { drawScreen({ state: 'standby', value: '1.33266', temp: '28.1', unit: 'nD' }); },
       measuring(unit) { drawScreen({ state: 'measuring', value: '------', temp: '20.0', unit }); },
       measured(unit, saved = false) {

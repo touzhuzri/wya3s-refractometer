@@ -103,13 +103,13 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 .result-value { margin: 0.1rem 0 0.25rem; font: 700 34px/1.15 "Courier New", monospace; color: #d9e021; }
 .result-unit { font-size: 16px; color: var(--muted); margin-left: 0.5rem; font-family: inherit; }
 .result-meta { margin: 0 0 0.7rem; font-size: 13px; color: var(--muted); }
-.result-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.result-actions button, .controls button {
+.screen-key-flow { margin: 0; padding: 0.48rem 0.65rem; font-size: 12.5px; color: var(--muted); background: #141a21; border: 1px solid var(--edge); border-radius: 7px; }
+.screen-key-flow b { color: #f0c84c; }
+.controls button {
   padding: 0.48rem 0.85rem; color: var(--ink); background: #262f3c; border: 1px solid var(--edge);
   border-radius: 7px; cursor: pointer; font-size: 13.5px;
 }
-.result-actions button:hover:not(:disabled), .controls button:hover { border-color: var(--accent); }
-.result-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.controls button:hover { border-color: var(--accent); }
 .controls { display: flex; gap: 0.5rem; margin: 0; flex-wrap: wrap; }
 
 .history-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
